@@ -1,0 +1,800 @@
+{
+    "info": {
+        "_postman_id": "a93b4a2e-4b68-4b72-b7e1-8c01d4a8d052",
+        "name": "SyncRivo Email Service API",
+        "description": "Postman Collection for all SyncRivo Email Microservice endpoints.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://127.0.0.1:8000/health",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "health"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "2. Demo Booking",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"customer_name\": \"John Doe\",\n  \"customer_email\": \"abjayak32@gmail.com\",\n  \"demo_date\": \"2026-06-01\",\n  \"demo_time\": \"10:00 AM (EST)\",\n  \"meeting_link\": \"https://zoom.us/j/test-demo\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/demo/booking",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "demo",
+                        "booking"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "3. Demo Reschedule",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"customer_name\": \"John Doe\",\n  \"customer_email\": \"abjayak32@gmail.com\",\n  \"old_date\": \"2026-06-01\",\n  \"old_time\": \"10:00 AM (EST)\",\n  \"new_date\": \"2026-06-05\",\n  \"new_time\": \"02:00 PM (EST)\",\n  \"meeting_link\": \"https://zoom.us/j/test-demo-new\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/demo/reschedule",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "demo",
+                        "reschedule"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "4. Demo Cancel",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"customer_name\": \"John Doe\",\n  \"customer_email\": \"abjayak32@gmail.com\",\n  \"demo_date\": \"2026-06-05\",\n  \"demo_time\": \"02:00 PM (EST)\",\n  \"rebook_url\": \"https://syncrivo.ai/book\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/demo/cancel",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "demo",
+                        "cancel"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "5. Marketing Newsletter",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"subject\": \"SyncRivo May Update - Big News!\",\n  \"to\": [\"abjayak32@gmail.com\"],\n  \"body_html\": \"<h2 style='color:#2563EB'>The May Update is Here!</h2><p>Check out our amazing new features.</p>\",\n  \"body_text\": \"The May Update is Here! Check out our amazing new features.\",\n  \"video_url\": \"https://youtube.com/watch?v=syncrivo\",\n  \"video_thumb_url\": \"https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&q=80\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/marketing/newsletter",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "marketing",
+                        "newsletter"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "6. Marketing Promotion",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"subject\": \"50% Off SyncRivo Enterprise!\",\n  \"to\": [\"abjayak32@gmail.com\"],\n  \"discount_code\": \"SUMMER50\",\n  \"promo_title\": \"Upgrade to Enterprise\",\n  \"promo_body\": \"Upgrade to Enterprise today and get half off for your first 6 months.\",\n  \"cta_url\": \"https://syncrivo.ai/upgrade\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/marketing/promotion",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "marketing",
+                        "promotion"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "7. Marketing Invoice",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "customer_name",
+                            "value": "Acme Corp",
+                            "type": "text"
+                        },
+                        {
+                            "key": "customer_email",
+                            "value": "abjayak32@gmail.com",
+                            "type": "text"
+                        },
+                        {
+                            "key": "invoice_number",
+                            "value": "INV-2026-001",
+                            "type": "text"
+                        },
+                        {
+                            "key": "invoice_date",
+                            "value": "2026-06-01",
+                            "type": "text"
+                        },
+                        {
+                            "key": "due_date",
+                            "value": "2026-06-15",
+                            "type": "text"
+                        },
+                        {
+                            "key": "amount",
+                            "value": "4500.00",
+                            "type": "text"
+                        },
+                        {
+                            "key": "gateway_type",
+                            "value": "phonepe",
+                            "type": "text"
+                        },
+                        {
+                            "key": "auto_remind",
+                            "value": "true",
+                            "type": "text"
+                        },
+                        {
+                            "key": "items",
+                            "value": "[{\"description\":\"SyncRivo Enterprise\",\"qty\":1,\"unit_price\":4000,\"total\":4000}]",
+                            "type": "text"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/marketing/invoice",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "marketing",
+                        "invoice"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "8. Marketing Receipt",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "formdata",
+                    "formdata": [
+                        {
+                            "key": "customer_name",
+                            "value": "Acme Corp",
+                            "type": "text"
+                        },
+                        {
+                            "key": "customer_email",
+                            "value": "abjayak32@gmail.com",
+                            "type": "text"
+                        },
+                        {
+                            "key": "receipt_number",
+                            "value": "REC-2026-099",
+                            "type": "text"
+                        },
+                        {
+                            "key": "payment_date",
+                            "value": "2026-06-14",
+                            "type": "text"
+                        },
+                        {
+                            "key": "payment_method",
+                            "value": "PhonePe",
+                            "type": "text"
+                        },
+                        {
+                            "key": "amount",
+                            "value": "4500.00",
+                            "type": "text"
+                        },
+                        {
+                            "key": "items",
+                            "value": "[{\"description\":\"SyncRivo Enterprise\",\"qty\":1,\"unit_price\":4000,\"total\":4000}]",
+                            "type": "text"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/marketing/receipt",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "marketing",
+                        "receipt"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "9. Marketing Auto Reply",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"customer_name\": \"Jane Smith\",\n  \"to\": \"abjayak32@gmail.com\",\n  \"priority\": \"urgent\",\n  \"original_subject\": \"System Outage - Need Help\",\n  \"ticket_id\": \"SRV-9999\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/marketing/auto-reply",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "marketing",
+                        "auto-reply"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "10. Support Incident",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"incident_title\": \"Database Latency Spike\",\n  \"to\": [\"abjayak32@gmail.com\"],\n  \"incident_id\": \"INC-1002\",\n  \"started_at\": \"2026-05-25 10:00 AM\",\n  \"severity\": \"P1\",\n  \"affected_service\": \"Main Dashboard\",\n  \"description\": \"We are observing increased latency. Our engineers are investigating.\",\n  \"status\": \"investigating\",\n  \"eta\": \"1 Hour\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/support/incident",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "support",
+                        "incident"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "11. Support Service Request",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": [\"abjayak32@gmail.com\"],\n  \"customer_name\": \"Jane Smith\",\n  \"ticket_id\": \"REQ-5555\",\n  \"request_type\": \"Data Migration\",\n  \"description\": \"Please migrate our data.\",\n  \"status\": \"In Progress\",\n  \"update_message\": \"Our tech team is currently migrating your data to the new cluster.\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/support/service-request",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "support",
+                        "service-request"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "12. Support Form ACK",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"customer_name\": \"Mike Jones\",\n  \"customer_email\": \"abjayak32@gmail.com\",\n  \"form_name\": \"Enterprise Contact Form\",\n  \"reference_id\": \"REF-777\",\n  \"next_steps\": \"A sales representative will call you within 24 hours.\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/support/form-ack",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "support",
+                        "form-ack"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "13. Contacts API (Add User)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"newuser2@syncrivo.ai\",\n  \"name\": \"New User\",\n  \"company\": \"SyncRivo\",\n  \"tags\": \"vip, customer\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/contacts/",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "contacts",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "14. Scheduled Emails API",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"module\": \"marketing\",\n  \"to_addresses\": [\"abjayak32@gmail.com\"],\n  \"subject\": \"Scheduled Reminder\",\n  \"body_html\": \"<p>This was scheduled using the API!</p>\",\n  \"body_text\": \"This was scheduled using the API!\",\n  \"send_at\": \"2026-12-31T23:59:59Z\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/scheduler/",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "scheduler",
+                        ""
+                    ]
+                }
+            }
+        },
+        {
+            "name": "15. Analytics Summary",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://127.0.0.1:8000/tracking/analytics/summary",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "tracking",
+                        "analytics",
+                        "summary"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "16. Bulk Send",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"recipients\": [\"abjayak32@gmail.com\", \"test@syncrivo.ai\"],\n  \"subject\": \"Huge Product Launch!\",\n  \"body_html\": \"<h1>We are launching today!</h1>\",\n  \"campaign_name\": \"Launch2026\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/bulk/send",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "bulk",
+                        "send"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "17. Bulk Job Status",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://127.0.0.1:8000/bulk/status/YOUR_JOB_ID",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "bulk",
+                        "status",
+                        "YOUR_JOB_ID"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "18. Auth Signup",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"New User\",\n  \"verification_url\": \"https://syncrivo.ai/verify?token=123\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/auth/signup",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "auth",
+                        "signup"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "19. Auth Login (OTP/Magic Link)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"Existing User\",\n  \"otp_code\": \"845921\",\n  \"magic_link\": \"https://syncrivo.ai/magic-login?token=abc\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/auth/login",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "auth",
+                        "login"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "20. Auth Security Alert",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"Existing User\",\n  \"device_name\": \"MacBook Pro\",\n  \"browser\": \"Chrome 114\",\n  \"ip_address\": \"192.168.1.100\",\n  \"location\": \"San Francisco, CA\",\n  \"secure_account_url\": \"https://syncrivo.ai/secure\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/auth/security-alert",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "auth",
+                        "security-alert"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "21. Event Invite",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"Test User\",\n  \"event_name\": \"SyncRivo Masterclass\",\n  \"description\": \"Learn how to master SyncRivo.\",\n  \"location\": \"Zoom / Online\",\n  \"start_time_iso\": \"2026-10-15T14:00:00Z\",\n  \"end_time_iso\": \"2026-10-15T15:00:00Z\",\n  \"join_url\": \"https://zoom.us/j/123\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/events/invite",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "events",
+                        "invite"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "22. Event Countdown",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"Test User\",\n  \"event_name\": \"SyncRivo Masterclass\",\n  \"time_left\": \"24 Hours\",\n  \"join_url\": \"https://zoom.us/j/123\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/events/countdown",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "events",
+                        "countdown"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "23. Feedback NPS",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"Test User\",\n  \"user_id\": \"USR_898\",\n  \"webhook_url\": \"http://127.0.0.1:8000/feedback/submit\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/feedback/nps",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "feedback",
+                        "nps"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "24. Feedback Review",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"to\": \"abjayak32@gmail.com\",\n  \"user_name\": \"Test User\",\n  \"user_id\": \"USR_898\",\n  \"webhook_url\": \"http://127.0.0.1:8000/feedback/submit\"\n}"
+                },
+                "url": {
+                    "raw": "http://127.0.0.1:8000/feedback/review",
+                    "protocol": "http",
+                    "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "port": "8000",
+                    "path": [
+                        "feedback",
+                        "review"
+                    ]
+                }
+            }
+        }
+    ]
+}

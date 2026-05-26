@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>{{ subject }} — SyncRivo</title>
+  <style>
+    body{margin:0;padding:0;background:#F3F4F6;font-family:'Segoe UI',Arial,sans-serif;}
+    .wrapper{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+    .header{background:linear-gradient(135deg,#1E3A5F 0%,#3B82F6 100%);padding:40px;text-align:center;}
+    .header h1{color:#fff;margin:0;font-size:24px;font-weight:700;}
+    .content{padding:40px;}
+    .body-text{color:#374151;font-size:15px;line-height:1.8;}
+    .image-block{text-align:center;margin:28px 0;}
+    .image-block img{max-width:100%;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.1);}
+    /* Video clickable thumbnail */
+    .video-block{position:relative;display:inline-block;cursor:pointer;margin:28px auto;display:block;text-align:center;}
+    .video-block a{display:inline-block;position:relative;}
+    .video-block img{max-width:100%;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.15);}
+    .play-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+                  width:64px;height:64px;background:rgba(37,99,235,.85);border-radius:50%;
+                  display:flex;align-items:center;justify-content:center;}
+    .play-arrow{width:0;height:0;border-top:14px solid transparent;border-bottom:14px solid transparent;
+                border-left:22px solid #fff;margin-left:4px;}
+    .divider{border:none;border-top:1px solid #E5E7EB;margin:32px 0;}
+    .footer{background:#F9FAFB;padding:32px 40px;text-align:center;border-top:1px solid #E5E7EB;}
+    .social-icon{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;
+                 background:#E5E7EB;color:#374151;text-align:center;font-size:14px;
+                 text-decoration:none;margin:0 4px;font-weight:700;}
+    .footer p{color:#9CA3AF;font-size:12px;margin:8px 0;}
+    .footer a{color:#2563EB;text-decoration:none;}
+    .unsubscribe{font-size:11px;color:#D1D5DB;margin-top:16px;}
+    .unsubscribe a{color:#9CA3AF;}
+  </style>
+</head>
+<body>
+<div style="padding:24px 16px;background:#F3F4F6;">
+  <div class="wrapper">
+    <div class="header">
+      <h1>📰 {{ subject }}</h1>
+    </div>
+    <div class="content">
+
+      <!-- Image (html_picture / html_video) -->
+      {% if body_type == 'html_picture' and image_url %}
+      <div class="image-block">
+        <img src="{{ image_url }}" alt="Newsletter Image" />
+      </div>
+      {% endif %}
+
+      <!-- Clickable Video thumbnail -->
+      {% if body_type == 'html_video' and video_url %}
+      <div class="video-block">
+        <a href="{{ video_url }}" target="_blank" title="▶ Click to Watch">
+          {% if video_thumb %}
+          <img src="{{ video_thumb }}" alt="Watch Video" />
+          {% else %}
+          <div style="background:#1E3A5F;border-radius:10px;padding:60px 40px;display:inline-block;">
+            <p style="color:#93C5FD;font-size:14px;margin:0;">▶ Click to Watch</p>
+          </div>
+          {% endif %}
+          <div class="play-overlay"><div class="play-arrow"></div></div>
+        </a>
+      </div>
+      {% endif %}
+
+      <!-- Body content -->
+      <div class="body-text">
+        {% if body_text %}
+          {{ body_text | replace('\n', '<br>') | safe }}
+        {% endif %}
+      </div>
+
+      <hr class="divider"/>
+    </div>
+    <div class="footer">
+      <div style="margin:12px 0;">
+        <a href="{{ social.linkedin }}"  class="social-icon">in</a>
+        <a href="{{ social.twitter }}"   class="social-icon">𝕏</a>
+        <a href="{{ social.facebook }}"  class="social-icon">f</a>
+        <a href="{{ social.instagram }}" class="social-icon">📷</a>
+        <a href="{{ social.youtube }}"   class="social-icon">▶</a>
+      </div>
+      <p><a href="{{ social.website }}">syncrivo.ai</a></p>
+      <p>© {{ year }} SyncRivo. All rights reserved.</p>
+      <p class="unsubscribe">You received this email because you subscribed to SyncRivo updates.<br/>
+        <a href="{{ social.website }}/unsubscribe">Unsubscribe</a>
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

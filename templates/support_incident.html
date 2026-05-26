@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Incident: {{ incident_title }}</title>
+  <style>
+    body{margin:0;padding:0;background:#F3F4F6;font-family:'Segoe UI',Arial,sans-serif;}
+    .wrapper{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+    .header{background:#1F2937;padding:40px;text-align:center;}
+    .header h1{color:#fff;margin:0;font-size:24px;font-weight:700;}
+    .severity-strip{background:{{ severity_color }};padding:10px;text-align:center;}
+    .severity-strip span{color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+    .content{padding:40px;}
+    .status-badge{display:inline-block;background:#1F2937;color:#fff;font-size:12px;
+                  font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:0.5px;margin-bottom:20px;}
+    .info-card{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:20px 24px;margin:20px 0;}
+    .info-card p{margin:8px 0;color:#374151;font-size:14px;border-bottom:1px solid #F3F4F6;padding-bottom:8px;}
+    .info-card p:last-child{border-bottom:none;padding-bottom:0;}
+    .description-box{background:#EFF6FF;border-left:4px solid #2563EB;border-radius:8px;padding:16px 20px;margin:20px 0;}
+    .description-box p{margin:0;color:#1E3A5F;font-size:14px;line-height:1.7;}
+    .divider{border:none;border-top:1px solid #E5E7EB;margin:32px 0;}
+    .footer{background:#F9FAFB;padding:32px 40px;text-align:center;border-top:1px solid #E5E7EB;}
+    .social-icon{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;
+                 background:#E5E7EB;color:#374151;text-align:center;font-size:14px;
+                 text-decoration:none;margin:0 4px;font-weight:700;}
+    .footer p{color:#9CA3AF;font-size:12px;margin:8px 0;}
+    .footer a{color:#2563EB;text-decoration:none;}
+  </style>
+</head>
+<body>
+<div style="padding:24px 16px;background:#F3F4F6;">
+  <div class="wrapper">
+    <div class="header">
+      <h1>{{ severity_icon }} {{ incident_title }}</h1>
+    </div>
+    <div class="severity-strip">
+      <span>{{ severity }} — {{ severity_label }} Severity &nbsp;|&nbsp; {{ status | title }}</span>
+    </div>
+    <div class="content">
+      <span class="status-badge">🔔 {{ status | title }}</span>
+
+      <div class="info-card">
+        <p>🆔 <strong>Incident ID:</strong> {{ incident_id }}</p>
+        <p>⚡ <strong>Severity:</strong> {{ severity_icon }} {{ severity }} — {{ severity_label }}</p>
+        <p>🛠️ <strong>Affected Service:</strong> {{ affected_service }}</p>
+        <p>🕐 <strong>Started At:</strong> {{ started_at }}</p>
+        {% if eta %}<p>⏱️ <strong>ETA:</strong> {{ eta }}</p>{% endif %}
+      </div>
+
+      <div class="description-box">
+        <p><strong>Description:</strong><br/>{{ description }}</p>
+      </div>
+
+      <hr class="divider"/>
+      <p style="color:#6B7280;font-size:13px;text-align:center;">
+        This notification was sent by <strong>SyncRivo Support</strong> — support.syncrivo.ai<br/>
+        Updates will be shared as the situation evolves.
+      </p>
+    </div>
+    <div class="footer">
+      <div style="margin:12px 0;">
+        <a href="{{ social.linkedin }}"  class="social-icon">in</a>
+        <a href="{{ social.twitter }}"   class="social-icon">𝕏</a>
+        <a href="{{ social.facebook }}"  class="social-icon">f</a>
+        <a href="{{ social.instagram }}" class="social-icon">📷</a>
+        <a href="{{ social.youtube }}"   class="social-icon">▶</a>
+      </div>
+      <p><a href="{{ social.website }}">syncrivo.ai</a> &nbsp;|&nbsp; <a href="mailto:support@syncrivo.ai">support@syncrivo.ai</a></p>
+      <p>© {{ year }} SyncRivo. All rights reserved.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

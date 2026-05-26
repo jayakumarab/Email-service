@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>{{ subject }}</title>
+  <style>
+    body{margin:0;padding:0;background:#F3F4F6;font-family:'Segoe UI',Arial,sans-serif;}
+    .wrapper{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+    .header{background:linear-gradient(135deg,#7C3AED 0%,#A855F7 100%);padding:40px;text-align:center;}
+    .header h1{color:#fff;margin:0;font-size:26px;font-weight:700;}
+    .header p{color:#E9D5FF;margin:8px 0 0;font-size:15px;}
+    .content{padding:40px;}
+    .promo-image{text-align:center;margin:0 0 28px;}
+    .promo-image img{max-width:100%;border-radius:10px;}
+    .promo-title{font-size:24px;font-weight:800;color:#1E3A5F;margin:0 0 16px;}
+    .promo-body{color:#374151;font-size:15px;line-height:1.8;}
+    .discount-code{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border:2px dashed #7C3AED;
+                   border-radius:10px;padding:20px;text-align:center;margin:28px 0;}
+    .discount-code p{margin:0;font-size:13px;color:#6B7280;}
+    .discount-code strong{display:block;font-size:28px;color:#7C3AED;letter-spacing:4px;margin:8px 0 4px;font-family:monospace;}
+    .valid-until{font-size:12px;color:#9CA3AF;margin-top:4px;}
+    .cta-btn{display:block;width:fit-content;margin:32px auto;padding:16px 48px;
+             background:linear-gradient(135deg,#7C3AED,#6D28D9);color:#fff !important;
+             text-decoration:none;border-radius:50px;font-size:17px;font-weight:700;
+             text-align:center;box-shadow:0 4px 15px rgba(124,58,237,.45);}
+    .divider{border:none;border-top:1px solid #E5E7EB;margin:32px 0;}
+    .footer{background:#F9FAFB;padding:32px 40px;text-align:center;border-top:1px solid #E5E7EB;}
+    .social-icon{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;
+                 background:#E5E7EB;color:#374151;text-align:center;font-size:14px;
+                 text-decoration:none;margin:0 4px;font-weight:700;}
+    .footer p{color:#9CA3AF;font-size:12px;margin:8px 0;}
+    .footer a{color:#7C3AED;text-decoration:none;}
+  </style>
+</head>
+<body>
+<div style="padding:24px 16px;background:#F3F4F6;">
+  <div class="wrapper">
+    <div class="header">
+      <h1>🎁 Special Offer Inside!</h1>
+      <p>{{ subject }}</p>
+    </div>
+    <div class="content">
+      {% if image_url %}
+      <div class="promo-image"><img src="{{ image_url }}" alt="Promotion"/></div>
+      {% endif %}
+
+      <h2 class="promo-title">{{ promo_title }}</h2>
+      <div class="promo-body">{{ promo_body | replace('\n', '<br>') | safe }}</div>
+
+      {% if discount_code %}
+      <div class="discount-code">
+        <p>Use code at checkout:</p>
+        <strong>{{ discount_code }}</strong>
+        {% if valid_until %}<p class="valid-until">⏰ Valid until {{ valid_until }}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      <a href="{{ cta_url }}" class="cta-btn">{{ cta_label }}</a>
+
+      <hr class="divider"/>
+    </div>
+    <div class="footer">
+      <div style="margin:12px 0;">
+        <a href="{{ social.linkedin }}"  class="social-icon">in</a>
+        <a href="{{ social.twitter }}"   class="social-icon">𝕏</a>
+        <a href="{{ social.facebook }}"  class="social-icon">f</a>
+        <a href="{{ social.instagram }}" class="social-icon">📷</a>
+        <a href="{{ social.youtube }}"   class="social-icon">▶</a>
+      </div>
+      <p><a href="{{ social.website }}">syncrivo.ai</a></p>
+      <p>© {{ year }} SyncRivo. All rights reserved.</p>
+      <p style="font-size:11px;color:#D1D5DB;"><a href="{{ social.website }}/unsubscribe" style="color:#9CA3AF;">Unsubscribe</a></p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

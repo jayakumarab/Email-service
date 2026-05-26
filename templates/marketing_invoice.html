@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Invoice #{{ invoice_number }} — SyncRivo</title>
+  <style>
+    body{margin:0;padding:0;background:#F3F4F6;font-family:'Segoe UI',Arial,sans-serif;}
+    .wrapper{max-width:620px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+    .header{background:linear-gradient(135deg,#064E3B 0%,#10B981 100%);padding:40px;text-align:center;}
+    .header h1{color:#fff;margin:0;font-size:26px;font-weight:700;}
+    .header p{color:#A7F3D0;margin:8px 0 0;font-size:15px;}
+    .content{padding:40px;}
+    .invoice-meta{display:flex;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:12px;}
+    .meta-block p{margin:4px 0;font-size:13px;color:#6B7280;}
+    .meta-block strong{font-size:15px;color:#111827;}
+    .bill-to{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:16px 20px;margin-bottom:28px;}
+    .bill-to p{margin:4px 0;font-size:14px;color:#374151;}
+    table{width:100%;border-collapse:collapse;margin-bottom:16px;}
+    thead th{background:#064E3B;color:#fff;padding:10px 14px;text-align:left;font-size:13px;font-weight:600;}
+    tbody tr:nth-child(even){background:#F9FAFB;}
+    tbody td{padding:10px 14px;font-size:14px;color:#374151;border-bottom:1px solid #E5E7EB;}
+    .total-row td{font-weight:700;font-size:16px;color:#064E3B;background:#ECFDF5;border-top:2px solid #10B981;}
+    .pay-btn{display:flex;align-items:center;justify-content:center;width:fit-content;margin:28px auto;padding:14px 44px;
+             background:linear-gradient(135deg,#10B981,#059669);color:#fff !important;
+             text-decoration:none;border-radius:50px;font-size:16px;font-weight:700;
+             text-align:center;box-shadow:0 4px 15px rgba(16,185,129,.4);gap:8px;}
+    .pay-btn.phonepe{background:linear-gradient(135deg,#6739B7,#5F259F);box-shadow:0 4px 15px rgba(95,37,159,.4);}
+    .pay-btn.gpay{background:#000000;box-shadow:0 4px 15px rgba(0,0,0,.4);}
+    .due-notice{background:#FEF3C7;border-left:4px solid #F59E0B;border-radius:8px;padding:12px 16px;margin:20px 0;}
+    .due-notice p{margin:0;font-size:13px;color:#92400E;}
+    .divider{border:none;border-top:1px solid #E5E7EB;margin:32px 0;}
+    .footer{background:#F9FAFB;padding:32px 40px;text-align:center;border-top:1px solid #E5E7EB;}
+    .social-icon{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;
+                 background:#E5E7EB;color:#374151;text-align:center;font-size:14px;
+                 text-decoration:none;margin:0 4px;font-weight:700;}
+    .footer p{color:#9CA3AF;font-size:12px;margin:8px 0;}
+    .footer a{color:#10B981;text-decoration:none;}
+  </style>
+</head>
+<body>
+<div style="padding:24px 16px;background:#F3F4F6;">
+  <div class="wrapper">
+    <div class="header">
+      <h1>🧾 Invoice</h1>
+      <p>#{{ invoice_number }} from SyncRivo</p>
+    </div>
+    <div class="content">
+
+      <!-- Invoice Meta -->
+      <div class="invoice-meta">
+        <div class="meta-block">
+          <p>Invoice Number</p>
+          <strong>#{{ invoice_number }}</strong>
+        </div>
+        <div class="meta-block">
+          <p>Invoice Date</p>
+          <strong>{{ invoice_date }}</strong>
+        </div>
+        <div class="meta-block">
+          <p>Due Date</p>
+          <strong>{{ due_date }}</strong>
+        </div>
+        <div class="meta-block">
+          <p>Amount Due</p>
+          <strong style="color:#10B981;font-size:18px;">{{ currency }} {{ "%.2f"|format(amount) }}</strong>
+        </div>
+      </div>
+
+      <!-- Bill To -->
+      <div class="bill-to">
+        <p><strong>Bill To:</strong></p>
+        <p>{{ customer_name }}</p>
+      </div>
+
+      <!-- Due Notice -->
+      <div class="due-notice">
+        <p>⏰ Payment due by <strong>{{ due_date }}</strong></p>
+      </div>
+
+      <!-- Line Items Table -->
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th style="text-align:center;">Qty</th>
+            <th style="text-align:right;">Unit Price</th>
+            <th style="text-align:right;">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.get('description', item.description) }}</td>
+            <td style="text-align:center;">{{ item.get('qty', item.qty) }}</td>
+            <td style="text-align:right;">{{ currency }} {{ "%.2f"|format(item.get('unit_price', item.unit_price)|float) }}</td>
+            <td style="text-align:right;">{{ currency }} {{ "%.2f"|format(item.get('total', item.total)|float) }}</td>
+          </tr>
+          {% endfor %}
+          <tr class="total-row">
+            <td colspan="3" style="text-align:right;">Total Due</td>
+            <td style="text-align:right;">{{ currency }} {{ "%.2f"|format(amount) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {% if payment_link %}
+        {% if gateway_type == 'phonepe' %}
+          <a href="{{ payment_link }}" class="pay-btn phonepe">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PhonePe_Logo.svg/512px-PhonePe_Logo.svg.png" height="24" alt="PhonePe"/>
+            Pay with PhonePe
+          </a>
+        {% elif gateway_type == 'gpay' %}
+          <a href="{{ payment_link }}" class="pay-btn gpay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" height="20" alt="GPay"/>
+            Pay with GPay
+          </a>
+        {% else %}
+          <a href="{{ payment_link }}" class="pay-btn">💳 &nbsp; Pay Now — {{ currency }} {{ "%.2f"|format(amount) }}</a>
+        {% endif %}
+      {% endif %}
+
+      <hr class="divider"/>
+      <p style="color:#6B7280;font-size:13px;text-align:center;">
+        Thank you for your business! If you have questions about this invoice,
+        please contact <a href="mailto:billing@syncrivo.ai" style="color:#10B981;">billing@syncrivo.ai</a>
+      </p>
+    </div>
+    <div class="footer">
+      <div style="margin:12px 0;">
+        <a href="{{ social.linkedin }}"  class="social-icon">in</a>
+        <a href="{{ social.twitter }}"   class="social-icon">𝕏</a>
+        <a href="{{ social.facebook }}"  class="social-icon">f</a>
+        <a href="{{ social.instagram }}" class="social-icon">📷</a>
+        <a href="{{ social.youtube }}"   class="social-icon">▶</a>
+      </div>
+      <p><a href="{{ social.website }}">syncrivo.ai</a> &nbsp;|&nbsp; <a href="mailto:billing@syncrivo.ai">billing@syncrivo.ai</a></p>
+      <p>© {{ year }} SyncRivo. All rights reserved.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

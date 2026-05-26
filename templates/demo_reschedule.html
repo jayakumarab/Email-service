@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Demo Rescheduled — SyncRivo</title>
+  <style>
+    body{margin:0;padding:0;background:#F3F4F6;font-family:'Segoe UI',Arial,sans-serif;}
+    .wrapper{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+    .header{background:linear-gradient(135deg,#92400E 0%,#F59E0B 100%);padding:40px;text-align:center;}
+    .header h1{color:#fff;margin:0;font-size:26px;font-weight:700;}
+    .header p{color:#FDE68A;margin:8px 0 0;font-size:15px;}
+    .content{padding:40px;}
+    .greeting{font-size:18px;color:#1E3A5F;font-weight:600;margin-bottom:24px;}
+    .change-box{display:flex;gap:16px;margin:24px 0;}
+    .old-time{flex:1;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:16px;text-align:center;}
+    .new-time{flex:1;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:16px;text-align:center;}
+    .old-time h3{color:#DC2626;margin:0 0 8px;font-size:13px;text-transform:uppercase;}
+    .new-time h3{color:#16A34A;margin:0 0 8px;font-size:13px;text-transform:uppercase;}
+    .old-time p,.new-time p{margin:0;font-size:16px;font-weight:700;color:#111827;}
+    .join-btn{display:block;width:fit-content;margin:32px auto;padding:16px 40px;
+              background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff !important;
+              text-decoration:none;border-radius:50px;font-size:17px;font-weight:700;
+              text-align:center;box-shadow:0 4px 15px rgba(245,158,11,.4);}
+    .meeting-details{background:#F9FAFB;border:1px solid #E5E7EB;border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .meeting-details p{margin:4px 0;font-size:14px;color:#6B7280;}
+    .reason-box{background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:8px;padding:16px 20px;margin:20px 0;}
+    .reason-box p{margin:0;color:#92400E;font-size:14px;}
+    .divider{border:none;border-top:1px solid #E5E7EB;margin:32px 0;}
+    .footer{background:#F9FAFB;padding:32px 40px;text-align:center;border-top:1px solid #E5E7EB;}
+    .social-icon{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;
+                 background:#E5E7EB;color:#374151;text-align:center;font-size:14px;
+                 text-decoration:none;margin:0 4px;font-weight:700;}
+    .footer p{color:#9CA3AF;font-size:12px;margin:8px 0;}
+    .footer a{color:#2563EB;text-decoration:none;}
+  </style>
+</head>
+<body>
+<div style="padding:24px 16px;background:#F3F4F6;">
+  <div class="wrapper">
+    <div class="header">
+      <h1>📅 Demo Rescheduled</h1>
+      <p>Your SyncRivo demo has a new date and time</p>
+    </div>
+    <div class="content">
+      <p class="greeting">Hi {{ customer_name }},</p>
+      <p style="color:#374151;font-size:15px;line-height:1.7;">
+        We've rescheduled your SyncRivo demo. Please see the updated details below.
+      </p>
+
+      <!-- Old vs New time -->
+      <div class="change-box">
+        <div class="old-time">
+          <h3>❌ Previous</h3>
+          <p>{{ old_date }}</p>
+          <p style="font-size:14px;font-weight:400;color:#6B7280;margin-top:4px;">{{ old_time }} {{ demo_timezone }}</p>
+        </div>
+        <div class="new-time">
+          <h3>✅ New Date</h3>
+          <p>{{ new_date }}</p>
+          <p style="font-size:14px;font-weight:400;color:#6B7280;margin-top:4px;">{{ new_time }} {{ demo_timezone }}</p>
+        </div>
+      </div>
+
+      {% if reason %}
+      <div class="reason-box">
+        <p>📝 <strong>Reason for change:</strong> {{ reason }}</p>
+      </div>
+      {% endif %}
+
+      <a href="{{ meeting_link }}" class="join-btn">🔗 &nbsp; Click to Join — {{ meeting_platform }}</a>
+
+      {% if meeting_id or meeting_password %}
+      <div class="meeting-details">
+        {% if meeting_id %}<p>🆔 <strong>Meeting ID:</strong> {{ meeting_id }}</p>{% endif %}
+        {% if meeting_password %}<p>🔐 <strong>Password:</strong> {{ meeting_password }}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      <hr class="divider"/>
+      <p style="color:#6B7280;font-size:14px;line-height:1.7;">
+        We apologise for any inconvenience. If this new time doesn't work for you,
+        please reply to this email and we'll find a time that suits you.
+      </p>
+    </div>
+    <div class="footer">
+      <div style="margin:12px 0;">
+        <a href="{{ social.linkedin }}"  class="social-icon" title="LinkedIn">in</a>
+        <a href="{{ social.twitter }}"   class="social-icon" title="Twitter/X">𝕏</a>
+        <a href="{{ social.facebook }}"  class="social-icon" title="Facebook">f</a>
+        <a href="{{ social.instagram }}" class="social-icon" title="Instagram">📷</a>
+        <a href="{{ social.youtube }}"   class="social-icon" title="YouTube">▶</a>
+      </div>
+      <p><a href="{{ social.website }}">syncrivo.ai</a> &nbsp;|&nbsp; <a href="mailto:support@syncrivo.ai">support@syncrivo.ai</a></p>
+      <p>© {{ year }} SyncRivo. All rights reserved.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

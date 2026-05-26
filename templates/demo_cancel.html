@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Demo Cancelled — SyncRivo</title>
+  <style>
+    body{margin:0;padding:0;background:#F3F4F6;font-family:'Segoe UI',Arial,sans-serif;}
+    .wrapper{max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08);}
+    .header{background:linear-gradient(135deg,#1F2937 0%,#374151 100%);padding:40px;text-align:center;}
+    .header h1{color:#fff;margin:0;font-size:26px;font-weight:700;}
+    .header p{color:#D1D5DB;margin:8px 0 0;font-size:15px;}
+    .content{padding:40px;}
+    .greeting{font-size:18px;color:#1E3A5F;font-weight:600;margin-bottom:24px;}
+    .cancel-card{background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:20px 24px;margin:24px 0;}
+    .cancel-card p{margin:6px 0;color:#374151;font-size:15px;}
+    .reason-box{background:#F9FAFB;border-left:4px solid #6B7280;border-radius:8px;padding:16px 20px;margin:20px 0;}
+    .reason-box p{margin:0;color:#4B5563;font-size:14px;}
+    .rebook-btn{display:block;width:fit-content;margin:32px auto;padding:14px 36px;
+                background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff !important;
+                text-decoration:none;border-radius:50px;font-size:16px;font-weight:700;
+                text-align:center;box-shadow:0 4px 15px rgba(37,99,235,.35);}
+    .divider{border:none;border-top:1px solid #E5E7EB;margin:32px 0;}
+    .footer{background:#F9FAFB;padding:32px 40px;text-align:center;border-top:1px solid #E5E7EB;}
+    .social-icon{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;
+                 background:#E5E7EB;color:#374151;text-align:center;font-size:14px;
+                 text-decoration:none;margin:0 4px;font-weight:700;}
+    .footer p{color:#9CA3AF;font-size:12px;margin:8px 0;}
+    .footer a{color:#2563EB;text-decoration:none;}
+  </style>
+</head>
+<body>
+<div style="padding:24px 16px;background:#F3F4F6;">
+  <div class="wrapper">
+    <div class="header">
+      <h1>❌ Demo Cancelled</h1>
+      <p>We're sorry to see you go — let's reschedule!</p>
+    </div>
+    <div class="content">
+      <p class="greeting">Hi {{ customer_name }},</p>
+      <p style="color:#374151;font-size:15px;line-height:1.7;">
+        We're writing to confirm that your SyncRivo demo has been cancelled.
+      </p>
+
+      <div class="cancel-card">
+        <p>📅 <strong>Date:</strong> {{ demo_date }}</p>
+        <p>⏰ <strong>Time:</strong> {{ demo_time }} {{ demo_timezone }}</p>
+      </div>
+
+      {% if reason %}
+      <div class="reason-box">
+        <p>📝 <strong>Reason:</strong> {{ reason }}</p>
+      </div>
+      {% endif %}
+
+      <p style="color:#374151;font-size:15px;line-height:1.7;">
+        We'd love to connect at a time that works better for you.
+        Click below to book a new demo slot:
+      </p>
+
+      <a href="{{ rebooking_link }}" class="rebook-btn">📅 &nbsp; Book a New Demo</a>
+
+      <hr class="divider"/>
+      <p style="color:#6B7280;font-size:14px;line-height:1.7;">
+        If you have any questions, feel free to reach out to us at
+        <a href="mailto:support@syncrivo.ai" style="color:#2563EB;">support@syncrivo.ai</a>.
+        We're always happy to help.
+      </p>
+    </div>
+    <div class="footer">
+      <div style="margin:12px 0;">
+        <a href="{{ social.linkedin }}"  class="social-icon">in</a>
+        <a href="{{ social.twitter }}"   class="social-icon">𝕏</a>
+        <a href="{{ social.facebook }}"  class="social-icon">f</a>
+        <a href="{{ social.instagram }}" class="social-icon">📷</a>
+        <a href="{{ social.youtube }}"   class="social-icon">▶</a>
+      </div>
+      <p><a href="{{ social.website }}">syncrivo.ai</a> &nbsp;|&nbsp; <a href="mailto:support@syncrivo.ai">support@syncrivo.ai</a></p>
+      <p>© {{ year }} SyncRivo. All rights reserved.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

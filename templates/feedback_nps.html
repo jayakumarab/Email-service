@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How did we do?</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; background-color: #f3f4f6; color: #1f2937; }
+        .wrapper { width: 100%; table-layout: fixed; background-color: #f3f4f6; padding: 40px 0; }
+        .main { max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .header { padding: 40px; text-align: center; background-color: #ffffff; border-bottom: 1px solid #f3f4f6; }
+        .header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #1f2937; }
+        .content { padding: 40px; text-align: center; }
+        .content p { font-size: 16px; line-height: 1.6; color: #4b5563; margin-bottom: 30px; }
+        .nps-container { display: inline-block; background-color: #f9fafb; border-radius: 12px; padding: 20px; text-align: center; }
+        .nps-row { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+        .nps-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; background-color: #ffffff; border: 1px solid #d1d5db; border-radius: 6px; text-decoration: none; color: #374151; font-weight: 600; font-size: 16px; transition: all 0.2s; }
+        .nps-btn:hover { background-color: #4f46e5; color: #ffffff; border-color: #4f46e5; }
+        .nps-labels { display: flex; justify-content: space-between; font-size: 12px; color: #6b7280; font-weight: 500; }
+        .footer { padding: 30px; text-align: center; font-size: 13px; color: #9ca3af; background-color: #ffffff; border-top: 1px solid #f3f4f6; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="main">
+            <div class="header">
+                <h1>We value your feedback!</h1>
+            </div>
+            <div class="content">
+                <p>Hi {{ user_name }},</p>
+                <p>How likely are you to recommend <strong>SyncRivo</strong> to a friend or colleague?</p>
+                
+                <div class="nps-container">
+                    <div class="nps-row">
+                        {% for i in range(11) %}
+                        <a href="{{ webhook_url }}?user={{ user_id }}&score={{ i }}" class="nps-btn">{{ i }}</a>
+                        {% endfor %}
+                    </div>
+                    <div class="nps-labels">
+                        <span>Not likely</span>
+                        <span>Very likely</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 40px; font-size: 14px; color: #6b7280;">Just click a number above to submit your response. It takes 1 second!</p>
+            </div>
+            <div class="footer">
+                &copy; {{ current_year }} SyncRivo Inc.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

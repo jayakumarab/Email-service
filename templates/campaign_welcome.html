@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome to SyncRivo!</title>
+<style>
+  body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 40px; }
+  .container { max-width: 600px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  h1 { color: #6366f1; margin-top: 0; }
+  .btn { display: inline-block; background: #6366f1; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: 600; margin-top: 20px; }
+  p { line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome aboard, {{ user_name }}! 🚀</h1>
+    <p>We are thrilled to have you join SyncRivo. Your account is now active and you are ready to start exploring all the powerful features we have to offer.</p>
+    <p>Get started by logging into your dashboard and setting up your first project.</p>
+    <a href="{{ login_url }}" class="btn">Go to Dashboard</a>
+    <p style="margin-top: 40px; font-size: 0.85em; color: #64748b;">
+      Need help? Reach out to our support team anytime.<br>
+      SyncRivo Team
+    </p>
+  </div>
+</body>
+</html>
